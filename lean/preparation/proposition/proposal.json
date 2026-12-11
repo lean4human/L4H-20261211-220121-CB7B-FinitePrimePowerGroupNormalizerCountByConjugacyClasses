@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a single function $B\\colon\\mathbb{N}\\to\\mathbb{N}$ such that for every prime $p$ and every finite $p$-group $G$, the following inequality holds?",
+      "id": "uniform-bound",
+      "lean_fragment": "  ∃ B : ℕ → ℕ,\n    ∀ (p : ℕ), Nat.Prime p →\n      ∀ (G : Type) [Group G] [Finite G],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite $p$-group is a finite group of order $p^n$ for some $n\\in\\mathbb{N}$, where $p$ is prime.",
+      "id": "finite-prime-power-domain",
+      "lean_fragment": "    ∀ (p : ℕ), Nat.Prime p →\n      ∀ (G : Type) [Group G] [Finite G],\n        (∃ n : ℕ, Nat.card G = p ^ n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each subgroup $H\\le G$, let $N_G(H)=\\{g\\in G\\mid gHg^{-1}=H\\}$. Let $s(G)$ count the distinct subgroups in $\\{N_G(H)\\mid H\\le G\\}$, including $G=N_G(G)$.",
+      "id": "distinct-normalizers",
+      "lean_fragment": "          let normalizers :=\n            {K : Subgroup G // ∃ H : Subgroup G, Subgroup.normalizer (H : Set G) = K}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\omega(G)$ count the conjugacy classes of these normalizer subgroups under conjugation by elements of $G$. Both counts are finite.",
+      "id": "conjugacy-and-finiteness",
+      "lean_fragment": "          let classes := Quot (fun (K L : normalizers) =>\n            ∃ g : G, ∀ x : G, x ∈ K.val ↔ g * x * g⁻¹ ∈ L.val)\n          Nat.card normalizers ≤ B (Nat.card classes)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every proper subgroup $H$ of a finite $p$-group is properly contained in $N_G(H)$.",
+      "id": "normalizer-condition",
+      "lean_fragment": "    ∀ (p : ℕ), Nat.Prime p →\n      ∀ (G : Type) [Group G] [Finite G],\n        (∃ n : ℕ, Nat.card G = p ^ n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$s(G)\\le B\\bigl(\\omega(G)\\bigr)$$",
+      "id": "upper-bound-direction",
+      "lean_fragment": "          Nat.card normalizers ≤ B (Nat.card classes)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-49511fda9fb18d5456c868bb16bf8c9a15334af9",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the question with one natural-valued bound for all primes. It counts the distinct subgroup normalizers and their conjugacy classes within each group.",
+      "credit": "Leire Legarreta, Carmela Sica, Maria Tota and Norberto Gavioli posed this subquestion in their 2010 paper, as the second part of Question Three dot Two.",
+      "motivation": "The authors ask whether the number of conjugacy classes of subgroup normalizers controls the total number of distinct normalizers uniformly across all finite groups of prime-power order.",
+      "statement": "Does there exist a single function $B\\colon\\mathbb{N}\\to\\mathbb{N}$ such that for every prime $p$ and every finite $p$-group $G$, the following inequality holds?\n\n$$s(G)\\le B\\bigl(\\omega(G)\\bigr)$$",
+      "title": "Bounding the number of normalizers in finite prime-power groups"
+    },
+    "zh": {
+      "contribution": "Lean 命题对所有有限素数幂阶群使用同一个自然数值函数，分别计数不同的子群正规化子及其在群内的共轭类。",
+      "credit": "Leire Legarreta、Carmela Sica、Maria Tota 和 Norberto Gavioli 在二零一零年论文第三点二题的第二问提出了这个问题。",
+      "motivation": "作者询问，仅凭子群正规化子的共轭类个数，能否控制不同正规化子的总数，并使上界适用于所有素数。",
+      "statement": "是否存在同一个函数 $B\\colon\\mathbb{N}\\to\\mathbb{N}$，使得对每个素数 $p$ 和每个有限 $p$ 群 $G$，下列不等式都成立？\n\n$$s(G)\\le B\\bigl(\\omega(G)\\bigr)$$",
+      "title": "有限素数幂阶群的正规化子个数界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-220121-CB7B-FinitePrimePowerGroupNormalizerCountByConjugacyClasses",
+  "review_scope": {
+    "boundary_cases": "The trivial group has order one and contributes both counts equal to one. Equality of the counts and a strict excess of the normalizer count are both allowed.",
+    "correspondence": {
+      "conclusion": "The question asks whether some one natural-valued function of the class count provides an upper bound on the number of normalizers for all groups in the domain.",
+      "correspondence": "Lean fixes one function before the universally quantified prime and finite group. It uses the cardinality of the normalizer subtype on the left and the cardinality of the conjugacy quotient as the input to the function.",
+      "definitions": "The introduction defines the two counts. The first counts distinct subgroup normalizers and the second counts their conjugacy classes within the ambient group.",
+      "hypotheses": "The domain consists of finite groups whose order is a natural power of a prime. They satisfy the normalizer condition and both counts are finite.",
+      "reviewer": "site-review-biowyQOtRCBnmJ-zaX2_Yt1osMYMqgs7nM0Zaik2qDs",
+      "scope": "The finite prime-power subquestion of Question Three dot Two is the exact scope. The first question allows general groups satisfying the normalizer condition with a finite class count. Question Three dot Three asks about the centre index under an additional strict count comparison.",
+      "source_statement": "On printed page 1173 the second question in Question Three dot Two asks whether the preceding bound on the normalizer count in terms of its conjugacy class count holds at least for finite groups of prime-power order."
+    },
+    "dependencies": "The target imports Mathlib for finite groups, subgroup normalizers, quotient types and natural cardinalities. The referenced equivalence relation is induced by conjugation in the ambient group.",
+    "domains": "The exponent, both counts and the values of the bound are natural numbers. A finite group has an isomorphic representative on a finite type in the target universe, preserving normalizers and conjugacy.",
+    "nonvacuity": "All finite groups in the domain have at least the whole group as a normalizer. The group of order one and cyclic groups of prime order satisfy the domain conditions.",
+    "preparer": "site-publication-49511fda9fb18d5456c868bb16bf8c9a15334af9",
+    "reviewer": "site-review-biowyQOtRCBnmJ-zaX2_Yt1osMYMqgs7nM0Zaik2qDs",
+    "source_sha256": "8b3647a8acf3aab6e908dbef96c7686bf9d15d0d5902b5ec2bfa5a789cf1120e",
+    "target_digest": "8f77c1315b674030cb7fdb2c67a41084a152c97436184b5c560fda68e565487e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Leire Legarreta",
+      "Carmela Sica",
+      "Maria Tota",
+      "Norberto Gavioli"
+    ],
+    "locator": "Question Three dot Two, second question, printed page 1173.",
+    "path": "README.md",
+    "prior_credit": "Leire Legarreta, Carmela Sica, Maria Tota and Norberto Gavioli posed the finite prime-power group question in their 2010 paper.",
+    "revision": "49511fda9fb18d5456c868bb16bf8c9a15334af9",
+    "sha256": "8b3647a8acf3aab6e908dbef96c7686bf9d15d0d5902b5ec2bfa5a789cf1120e"
+  },
+  "source_digest": "8b3647a8acf3aab6e908dbef96c7686bf9d15d0d5902b5ec2bfa5a789cf1120e",
+  "sources": {
+    "README.md": {
+      "sha256": "8b3647a8acf3aab6e908dbef96c7686bf9d15d0d5902b5ec2bfa5a789cf1120e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ B : ℕ → ℕ,\n    ∀ (p : ℕ), Nat.Prime p →\n      ∀ (G : Type) [Group G] [Finite G],\n        (∃ n : ℕ, Nat.card G = p ^ n) →\n          let normalizers :=\n            {K : Subgroup G // ∃ H : Subgroup G, Subgroup.normalizer (H : Set G) = K}\n          let classes := Quot (fun (K L : normalizers) =>\n            ∃ g : G, ∀ x : G, x ∈ K.val ↔ g * x * g⁻¹ ∈ L.val)\n          Nat.card normalizers ≤ B (Nat.card classes)\n",
+    "state": "preparing",
+    "target_digest": "8f77c1315b674030cb7fdb2c67a41084a152c97436184b5c560fda68e565487e"
+  },
+  "target_id": "proposition"
+}
