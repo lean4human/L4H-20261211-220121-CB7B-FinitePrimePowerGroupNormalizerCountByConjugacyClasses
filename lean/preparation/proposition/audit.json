@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The same witness is evaluated at one for the trivial group and applies also when the two counts agree.",
+      "clause": "uniform-bound",
+      "conclusion": "The same function must provide an upper bound on the distinct normalizers for every qualifying prime and group.",
+      "definitions": "The function takes the number of conjugacy classes of subgroup normalizers as input and returns a natural upper bound.",
+      "dependencies": "The order of the logical binders and the natural number function type express uniformity directly.",
+      "hypotheses": "The subsequent hypotheses restrict each quantified group to finite order that is a power of its quantified prime.",
+      "nonvacuity": "There are qualifying groups for every prime, including the cyclic group of that prime order.",
+      "quantifiers": "One function from the natural numbers to the natural numbers is chosen before the universal quantifiers over the prime and the finite group.",
+      "scope_and_credit": "Question Three dot Two on printed page 1173 explicitly asks the finite prime-power subquestion. The discussion on printed page 1174 confirms why a bound depending only on the count must be uniform in the prime.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero exponent gives order one, and positive exponents cover all possible nontrivial group orders of the specified prime-power form.",
+      "clause": "finite-prime-power-domain",
+      "conclusion": "Every group satisfying the prime-power domain condition is covered by the count inequality.",
+      "definitions": "A finite group in the domain has cardinality equal to a natural power of the given prime. The equation uses the cardinality of the carrier.",
+      "dependencies": "Mathlib supplies the group and finite types, natural primality and carrier cardinality. Every finite group can be transported to a group structure on a finite type in the universe used here.",
+      "hypotheses": "The carrier has a group structure and a Finite instance. Primality and the existence of the cardinality equation are the two remaining restrictions.",
+      "nonvacuity": "A cyclic group of prime order realizes exponent one for any prime. The trivial group realizes exponent zero for every prime.",
+      "quantifiers": "Each prime and each finite group are universally quantified, with an existential natural exponent in the antecedent for the chosen group and prime.",
+      "scope_and_credit": "The finite prime-power domain is the restriction asked by Legarreta, Sica, Tota and Gavioli at the end of Question Three dot Two on printed page 1173.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The whole group is present as the normalizer of itself and is counted once. The trivial group has exactly this one normalizer.",
+      "clause": "distinct-normalizers",
+      "conclusion": "The first count has one element per distinct normalizer subgroup, even when several input subgroups have that normalizer.",
+      "definitions": "Conjugation by an element preserves the input subgroup set exactly when the element lies in its normalizer. The subtype records a resulting subgroup with a propositional existence witness.",
+      "dependencies": "The construction uses Mathlib Subgroup, its coercion to Set and Subgroup.normalizer. Proof irrelevance makes different existence witnesses for the same subgroup indistinguishable.",
+      "hypotheses": "The input to the normalizer is the set underlying a subgroup of the same finite ambient group.",
+      "nonvacuity": "The whole group always supplies an inhabitant of the subtype, so the normalizer count is positive.",
+      "quantifiers": "All subgroups of the ambient group are eligible to witness that a candidate subgroup is a normalizer.",
+      "scope_and_credit": "The introduction on printed page 1170 names the normalizer count. The proof of Theorem Two dot Two on printed page 1171 explicitly includes the class of the whole group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The whole group yields a singleton conjugacy class. When all normalizers are normal, every class is a singleton and the two counts coincide.",
+      "clause": "conjugacy-and-finiteness",
+      "conclusion": "The natural cardinality of the quotient is the number of conjugacy classes of normalizer subgroups under the ambient group action.",
+      "definitions": "The membership equivalence says that conjugation by the witness sends the first subgroup onto the second. Identity, inverses and composition give an equivalence relation, so the quotient counts exactly its classes.",
+      "dependencies": "The Lean quotient uses the displayed relation. Conjugation transports the normalizer of a subgroup to the normalizer of its conjugate, so it preserves the collection being quotiented.",
+      "hypotheses": "The ambient group is finite, giving finitely many underlying subsets, subgroups and normalizers. The quotient of the normalizer subtype is consequently finite.",
+      "nonvacuity": "The quotient contains the class of the whole group. Natural cardinality therefore measures a positive finite count on the entire quantified domain.",
+      "quantifiers": "For a given pair of members of the normalizer subtype, the relation holds when there exists one ambient group element for which the membership equivalence holds for every ambient element.",
+      "scope_and_credit": "The introduction on printed page 1170 defines the second count and notes that equality of the two counts occurs precisely when all normalizers are normal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial group has no proper subgroup, so its normalizer condition holds and its two counts both equal one.",
+      "clause": "normalizer-condition",
+      "conclusion": "The finite prime-power specialization of the original question retains the normalizer condition through the group domain.",
+      "definitions": "The normalizer condition requires strict containment of a proper subgroup in its own normalizer.",
+      "dependencies": "The introduction on printed page 1170 identifies finite groups with the normalizer condition as precisely the finite nilpotent groups. The target uses the prime-power case of this fact.",
+      "hypotheses": "Every finite group of prime-power order is nilpotent and satisfies the normalizer condition, so the prime-power order condition supplies this property for the entire domain.",
+      "nonvacuity": "For a nontrivial cyclic group of prime order, the trivial subgroup is strictly contained in its normalizer, which is the whole group.",
+      "quantifiers": "The contextual normalizer condition applies to every proper subgroup of each qualifying finite group.",
+      "scope_and_credit": "This hypothesis belongs to Question Three dot Two and to the introduction. The strict comparison mentioned in Question Three dot Three concerns different quantities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted by the comparison. Groups whose two counts agree and those whose normalizer count is larger are both within the scope.",
+      "clause": "upper-bound-direction",
+      "conclusion": "The number of distinct normalizers is less than or equal to the natural number bound evaluated at the count of their conjugacy classes.",
+      "definitions": "The left cardinality counts the subtype of distinct normalizers. The function argument is the cardinality of their ambient conjugacy quotient.",
+      "dependencies": "Nat.card computes the two finite cardinalities after the subtype and quotient are defined. Mathlib supplies the ordinary natural number order.",
+      "hypotheses": "The two cardinalities are finite by the finite group hypothesis. The group order condition and primality give the requested finite prime-power domain.",
+      "nonvacuity": "The positive counts at the trivial group already require the value at one to be at least one, while a bound for each separate group would follow from its finiteness.",
+      "quantifiers": "The inequality is required for each qualifying group and each prime, using the same function supplied by the outer existential.",
+      "scope_and_credit": "The authors ask for a bound on the number of normalizers in Question Three dot Two. Theorem Three dot One covers only the range in which the conjugacy class count is at most the prime plus two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3ac882469ba698600e270a13a28810ff12bb766793d8734b1598976bbbdd26fd",
+  "repository": "lean4human/L4H-20261211-220121-CB7B-FinitePrimePowerGroupNormalizerCountByConjugacyClasses",
+  "reviewer_operation": "site-review-biowyQOtRCBnmJ-zaX2_Yt1osMYMqgs7nM0Zaik2qDs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second interrogative sentence in Question Three dot Two on printed page 1173 specializes the immediately preceding bound question to finite prime-power groups. The two counts and the normalizer condition come from printed page 1170, with the class of the whole group explicit in Theorem Two dot Two on page 1171. In this domain the normalizer condition and finiteness of both counts follow from the order hypothesis. The source asks for a bound in terms of the class count alone. Page 1174 explicitly discusses whether the prime can be controlled from that count, supporting the stated uniformity. The bound question covers equality as well as a strict excess of the normalizer count. Theorem Three dot One and the family on page 1174 address restricted cases. The strict comparison and the centre-index bound introduced in Question Three dot Three are a separate question.",
+  "source_digest": "8b3647a8acf3aab6e908dbef96c7686bf9d15d0d5902b5ec2bfa5a789cf1120e",
+  "target_id": "proposition"
+}
