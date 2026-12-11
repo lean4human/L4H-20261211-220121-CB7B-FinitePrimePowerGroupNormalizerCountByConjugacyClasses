@@ -24,6 +24,30 @@
           "value": "若答案肯定，仅凭正规化子的共轭类数即可为有限素数幂阶群中不同正规化子的总数给出统一上界，适用于所有素数。"
         }
       },
+      "review": {
+        "boundary_cases": "The trivial group has order one and contributes both counts equal to one. Equality of the counts and a strict excess of the normalizer count are both allowed.",
+        "correspondence": {
+          "conclusion": "The question asks whether some one natural-valued function of the class count provides an upper bound on the number of normalizers for all groups in the domain.",
+          "correspondence": "Lean fixes one function before the universally quantified prime and finite group. It uses the cardinality of the normalizer subtype on the left and the cardinality of the conjugacy quotient as the input to the function.",
+          "definitions": "The introduction defines the two counts. The first counts distinct subgroup normalizers and the second counts their conjugacy classes within the ambient group.",
+          "hypotheses": "The domain consists of finite groups whose order is a natural power of a prime. They satisfy the normalizer condition and both counts are finite.",
+          "reviewer": "site-review-biowyQOtRCBnmJ-zaX2_Yt1osMYMqgs7nM0Zaik2qDs",
+          "scope": "The finite prime-power subquestion of Question Three dot Two is the exact scope. The first question allows general groups satisfying the normalizer condition with a finite class count. Question Three dot Three asks about the centre index under an additional strict count comparison.",
+          "source_statement": "On printed page 1173 the second question in Question Three dot Two asks whether the preceding bound on the normalizer count in terms of its conjugacy class count holds at least for finite groups of prime-power order."
+        },
+        "dependencies": "The target imports Mathlib for finite groups, subgroup normalizers, quotient types and natural cardinalities. The referenced equivalence relation is induced by conjugation in the ambient group.",
+        "domains": "The exponent, both counts and the values of the bound are natural numbers. A finite group has an isomorphic representative on a finite type in the target universe, preserving normalizers and conjugacy.",
+        "evidence": {
+          "audit_sha256": "f2e30fdf10504f9cd9e74f2628ce0ce08a9c3d202f485d0a840ca7edc0a29a59",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3ac882469ba698600e270a13a28810ff12bb766793d8734b1598976bbbdd26fd"
+        },
+        "nonvacuity": "All finite groups in the domain have at least the whole group as a normalizer. The group of order one and cyclic groups of prime order satisfy the domain conditions.",
+        "preparer": "site-publication-49511fda9fb18d5456c868bb16bf8c9a15334af9",
+        "reviewer": "site-review-biowyQOtRCBnmJ-zaX2_Yt1osMYMqgs7nM0Zaik2qDs",
+        "source_sha256": "8b3647a8acf3aab6e908dbef96c7686bf9d15d0d5902b5ec2bfa5a789cf1120e",
+        "target_digest": "8f77c1315b674030cb7fdb2c67a41084a152c97436184b5c560fda68e565487e"
+      },
       "source": {
         "authors": [
           "Leire Legarreta",
@@ -37,7 +61,7 @@
         "revision": "49511fda9fb18d5456c868bb16bf8c9a15334af9",
         "sha256": "8b3647a8acf3aab6e908dbef96c7686bf9d15d0d5902b5ec2bfa5a789cf1120e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8f77c1315b674030cb7fdb2c67a41084a152c97436184b5c560fda68e565487e"
     }
   }
